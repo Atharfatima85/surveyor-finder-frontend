@@ -1,0 +1,9 @@
+import { Alert } from 'react-native';
+
+/** Asks before something important. Resolves to true when the person agrees. */
+export const confirm = ({ title, message, action, destructive = false }) => new Promise((resolve) => {
+  Alert.alert(title, message, [
+    { text: 'Cancel', style: 'cancel', onPress: () => resolve(false) },
+    { text: action, style: destructive ? 'destructive' : 'default', onPress: () => resolve(true) },
+  ], { cancelable: true, onDismiss: () => resolve(false) });
+});

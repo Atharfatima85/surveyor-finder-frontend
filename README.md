@@ -1,16 +1,44 @@
-# React + Vite
+# Nearest Surveyor website
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Finds surveyors near a UK address, in order of driving distance. React 19, Vite, Tailwind CSS 4, React Router. The API is in `../backend`; its contract is in `../docs/API.md` and the design rules are in `../docs/DESIGN.md`.
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Needs Node.js 22.12 or newer and the API running on http://localhost:3003.
 
-## React Compiler
+```
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The website is then on http://localhost:5173 and passes `/api` on to the API.
 
-## Expanding the Oxlint configuration
+| Command | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run lint` | Checks the code with oxlint |
+| `npm run build` | Writes the website to `../backend/public`, where the API serves it. Everything in that folder is replaced |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Settings
+
+Copy `.env.example` to `.env`. Values are read when the website is built.
+
+| Name | Meaning |
+|---|---|
+| `VITE_SUPPORT_EMAIL` | Contact address on the privacy and account deletion pages. Without it the contact line is left out |
+
+## Where things are
+
+| Folder | Content |
+|---|---|
+| `src/api` | Requests, access token and its renewal |
+| `src/session` | Who is signed in, and which pages they may open |
+| `src/components` | Shared parts: buttons, fields, dialogs, layout |
+| `src/features` | One folder for each part of the website |
+| `src/lib` | Small helpers and hooks |
+
+The access token is kept in memory only. The refresh token is in an httpOnly cookie that scripts cannot read.
+
+## Mobile app
+
+`mobile/` is a separate Expo project with its own `package.json`. Run `npm install` inside that folder. The website's lint, development server and build ignore it.
