@@ -1,6 +1,6 @@
 # Nearest Surveyor website
 
-Finds surveyors near a UK address, in order of driving distance. React 19, Vite, Tailwind CSS 4, React Router. The API is in `../backend`; its contract is in `../docs/API.md` and the design rules are in `../docs/DESIGN.md`.
+Finds surveyors near a UK address, in order of driving distance. React 19, Vite, Tailwind CSS 4, React Router. The API is in `../backend`; its contract is in `../backend/docs/API.md` and the design rules are in `../backend/docs/DESIGN.md`.
 
 ## Development
 
@@ -17,7 +17,7 @@ The website is then on http://localhost:5173 and passes `/api` on to the API.
 |---|---|
 | `npm run dev` | Development server |
 | `npm run lint` | Checks the code with oxlint |
-| `npm run build` | Writes the website to `../backend/public`, where the API serves it. Everything in that folder is replaced |
+| `npm run build` | Writes the website to `../backend/public`, where the API serves it. Everything in that folder is replaced. On Vercel it writes to `dist` |
 
 ## Settings
 
@@ -26,6 +26,10 @@ Copy `.env.example` to `.env`. Values are read when the website is built.
 | Name | Meaning |
 |---|---|
 | `VITE_SUPPORT_EMAIL` | Contact address on the privacy and account deletion pages. Without it the contact line is left out |
+
+## Vercel
+
+On Vercel the website is a project of its own. `vercel.json` has its settings and `api/proxy.js` passes `/api` on to the backend project. Steps and variables: `../backend/docs/VERCEL.md`.
 
 ## Where things are
 

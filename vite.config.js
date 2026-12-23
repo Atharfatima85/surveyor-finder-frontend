@@ -15,5 +15,6 @@ export default defineConfig({
     proxy: { '/api': 'http://localhost:3003' },
     watch: { ignored: [`${mobile}/**`] },
   },
-  build: { outDir: '../backend/public', emptyOutDir: true },
+  // The backend serves the website, except on Vercel, where it is a project of its own (vercel.json).
+  build: { outDir: process.env.VERCEL ? 'dist' : '../backend/public', emptyOutDir: true },
 })
